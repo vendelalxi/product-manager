@@ -1,5 +1,9 @@
+COLORS
 Background: #DDDDEB
 Border: #A7A7B8
 Form background: white
 Text: black
-Text on white: #1A1A2D
+
+SPACING
+Body margin: 10
+Text padding on white background: 5
