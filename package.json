@@ -4,7 +4,7 @@
   "description": "Produktadministration",
   "main": "server.js",
   "scripts": {
-    "dev": "concurrently \"liverun server.js\" \"npx @tailwindcss/cli -i ./public/input.css -o ./public/output.css --watch\"",
+    "dev": "concurrently \"liverun server.js\" \"npx @tailwindcss/cli -i ./public/styles/input.css -o ./public/styles/output.css --watch\"",
     "start": "node server.js"
   },
   "license": "ISC",
