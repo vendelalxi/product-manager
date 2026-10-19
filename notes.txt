@@ -1,0 +1,5 @@
+Background: #DDDDEB
+Border: #A7A7B8
+Form background: white
+Text: black
+Text on white: #1A1A2D
