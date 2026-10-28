@@ -16,20 +16,34 @@ app.get("/api/products", (req, res) => {
 
 // POST PRODUCTS
 app.post("/api/products", (req, res) => {
-    const { product_name, price, sku, description } = req.body;
+    const { productName, price, sku, description } = req.body;
 
-    const result = db.prepare(`
+    try {
+        const result = db.prepare(`
         INSERT INTO products (product_name, price, sku, description)
         VALUES (?, ?, ?, ?)
-        `).run(product_name, price, sku, description ?? null);
+        `).run(productName, price, sku, description ?? null);
 
         res.status(201).json({
             id: result.lastInsertRowid,
-            product_name,
+            productName,
             price,
             sku,
             description: description ?? null
         });
+
+    } catch (error) {
+        if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+            return res.status(409).json({
+                error: "SKU måste vara unikt."
+            });
+        }
+        console.error(error);
+
+        res.status(500).json({
+            error: "Produkten kunde inte läggas till."
+        });
+    }
 });
 
 // LISTEN
