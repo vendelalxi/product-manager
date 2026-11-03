@@ -1,3 +1,4 @@
+// POST product
 const productForm = document.querySelector("#productForm");
 
 productForm.addEventListener("submit", async (event) => {
@@ -33,3 +34,26 @@ productForm.addEventListener("submit", async (event) => {
         alert(error.message);
     }
 });
+
+// GET products
+const getProducts = async () => {
+    const response = await fetch("/api/products");
+    const products = await response.json();
+
+    const tableBody = document.querySelector("#product-table tbody");
+
+    products.forEach(product => {
+        console.log(product);
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+        <td>${product.product_name}</td>
+        <td>${product.sku}</td>
+        <td>${product.price}</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+};
+
+getProducts();
