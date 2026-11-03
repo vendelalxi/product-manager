@@ -20,13 +20,13 @@ productForm.addEventListener("submit", async (event) => {
             body: JSON.stringify(product)
         });
 
-        const result = await response.json();
-
-        if (!response.ok) {
+        if (response.status !== 201) {
+            const result = await response.json();
+            console.log("POST error:", result);
             throw new Error(result.error || "Produkten kunde inte läggas till.");
         }
 
-        alert("Produkt tillagd.");
+        await getProducts();
         productForm.reset();
 
     } catch (error) {
@@ -41,6 +41,8 @@ const getProducts = async () => {
     const products = await response.json();
 
     const tableBody = document.querySelector("#product-table tbody");
+
+    tableBody.innerHTML = "";
 
     products.forEach(product => {
         console.log(product);
@@ -69,12 +71,11 @@ const getProducts = async () => {
                     method: "DELETE"
                 });
 
-                if (response.status!== 204) {
+                if (response.status !== 204) {
                     throw new Error(result.error || "Produkten kunde inte raderas.");
                 }
 
                 row.remove();
-                alert("Produkten har raderats.");
 
             } catch (error) {
                 console.error(error);
