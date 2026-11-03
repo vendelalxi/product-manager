@@ -12,7 +12,12 @@ npm install
 Dependencies:
 - express
 - better-sqlite3
+
+DevDependencies:
 - tailwindcss
+- @tailwindcss/cli
+- concurrently
+- nodemon
 
 ## 2. Start server
 

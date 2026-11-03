@@ -46,6 +46,23 @@ app.post("/api/products", (req, res) => {
     }
 });
 
+// DELETE PRODUCTS
+app.delete("/api/products/:id", (req, res) => {
+    const deleteProduct = db.prepare(
+        "DELETE FROM products WHERE id = ?"
+    );
+
+    const result = deleteProduct.run(req.params.id);
+
+    if (result.changes === 0) {
+        return res.status(404).json({
+            error: "Produkten hittades inte."
+        });
+    }
+
+    res.status(204).send();
+});
+
 // LISTEN
 app.listen(PORT, () => {
     console.log(`Listening on http://localhost:${PORT}`);
