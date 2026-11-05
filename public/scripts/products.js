@@ -8,6 +8,7 @@ productForm.addEventListener("submit", async (event) => {
         productName: document.querySelector("#productName").value,
         price: Number(document.querySelector("#price").value),
         sku: document.querySelector("#sku").value,
+        category: document.querySelector("#category").value,
         description: document.querySelector("#description").value
     };
 
@@ -52,6 +53,7 @@ const getProducts = async () => {
         row.innerHTML = `
         <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">${product.product_name}</td>
         <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">${product.sku}</td>
+        <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">${product.category}</td>
         <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">${product.price} kr</td>
         <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">
         <button type="button" data-id="${product.id}" class="delete-button flex items-center justify-center cursor-pointer w-full">
