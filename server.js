@@ -16,19 +16,20 @@ app.get("/api/products", (req, res) => {
 
 // POST PRODUCTS
 app.post("/api/products", (req, res) => {
-    const { productName, price, sku, description } = req.body;
+    const { productName, price, sku, category, description } = req.body;
 
     try {
         const result = db.prepare(`
-        INSERT INTO products (product_name, price, sku, description)
-        VALUES (?, ?, ?, ?)
-        `).run(productName, price, sku, description ?? null);
+        INSERT INTO products (product_name, price, sku, category, description)
+        VALUES (?, ?, ?, ?, ?)
+        `).run(productName, price, sku, category, description ?? null);
 
         res.status(201).json({
             id: result.lastInsertRowid,
             productName,
             price,
             sku,
+            category,
             description: description ?? null
         });
 
