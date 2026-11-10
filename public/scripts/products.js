@@ -110,3 +110,8 @@ const filterProducts = () => {
 };
 
 searchInput.addEventListener("input", filterProducts);
+searchInput.closest("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterProducts();
+    searchInput.blur();
+});
