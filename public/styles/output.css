@@ -171,11 +171,29 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .top-1 {
+    top: var(--spacing);
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
   .col-span-2 {
     grid-column: span 2 / span 2;
   }
   .m-15 {
     margin: calc(var(--spacing) * 15);
+  }
+  .mx-6 {
+    margin-inline: calc(var(--spacing) * 6);
   }
   .mx-15 {
     margin-inline: calc(var(--spacing) * 15);
@@ -192,6 +210,9 @@
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
   }
+  .mb-15 {
+    margin-bottom: calc(var(--spacing) * 15);
+  }
   .ml-auto {
     margin-left: auto;
   }
@@ -201,17 +222,23 @@
   .grid {
     display: grid;
   }
+  .hidden {
+    display: none;
+  }
   .table {
     display: table;
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
   }
   .h-30 {
     height: calc(var(--spacing) * 30);
   }
   .w-1 {
     width: var(--spacing);
-  }
-  .w-1\/5 {
-    width: calc(1 / 5 * 100%);
   }
   .w-1\/6 {
     width: calc(1 / 6 * 100%);
@@ -225,6 +252,9 @@
   .w-2\/5 {
     width: calc(2 / 5 * 100%);
   }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
   .w-fit {
     width: fit-content;
   }
@@ -233,6 +263,14 @@
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .-translate-y-1 {
+    --tw-translate-y: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .cursor-pointer {
     cursor: pointer;
@@ -255,6 +293,17 @@
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
+  :where(.space-y-8 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
   .rounded-lg {
     border-radius: var(--radius-lg);
   }
@@ -275,6 +324,9 @@
   }
   .border-\[\#A7A7B8\] {
     border-color: #A7A7B8;
+  }
+  .border-\[\#B0A696\] {
+    border-color: #B0A696;
   }
   .bg-\[\#5D5D74\] {
     background-color: #5D5D74;
@@ -303,6 +355,9 @@
   .py-1 {
     padding-block: var(--spacing);
   }
+  .pl-8 {
+    padding-left: calc(var(--spacing) * 8);
+  }
   .text-center {
     text-align: center;
   }
@@ -321,11 +376,47 @@
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
+  .text-\[\#5D5D74\] {
+    color: #5D5D74;
+  }
+  .text-\[\#5D\] {
+    color: #5D;
+  }
+  .text-\[\#5\] {
+    color: #5;
+  }
+  .text-\[\#A7A7B8\] {
+    color: #A7A7B8;
+  }
+  .text-\[\#A\] {
+    color: #A;
+  }
+  .text-\[\#B0A696\] {
+    color: #B0A696;
+  }
   .text-white {
     color: var(--color-white);
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .placeholder-\[\#5D5D74\]::placeholder {
+    color: #5D5D74;
+  }
+  .placeholder-\[\#A7A7B8\]::placeholder {
+    color: #A7A7B8;
+  }
+  .placeholder-\[\#B0A696\]::placeholder {
+    color: #B0A696;
+  }
+  .placeholder-\[\#DDDDEB\]::placeholder {
+    color: #DDDDEB;
+  }
+  .placeholder-\[\#D\]::placeholder {
+    color: #D;
+  }
+  .placeholder-\[\#\]::placeholder {
+    color: #;
   }
   .outline {
     outline-style: var(--tw-outline-style);
@@ -345,14 +436,26 @@
   .even\:bg-white:nth-child(even) {
     background-color: var(--color-white);
   }
-  @media (hover: hover) {
-    .hover\:bg-\[\#A7A7B8\]:hover {
-      background-color: #A7A7B8;
-    }
-    .hover\:bg-\[\#\]:hover {
-      background-color: #;
-    }
-  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
 }
 @property --tw-border-style {
   syntax: "*";
@@ -424,6 +527,10 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-outline-style: solid;

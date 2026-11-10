@@ -1,3 +1,5 @@
+let products = [];
+
 // POST product
 const productForm = document.querySelector("#productForm");
 
@@ -39,14 +41,17 @@ productForm.addEventListener("submit", async (event) => {
 // GET products
 const getProducts = async () => {
     const response = await fetch("/api/products");
-    const products = await response.json();
+    products = await response.json();
+    renderProducts(products);
+};
 
+// Render products
+const renderProducts = (productsToRender) => {
     const tableBody = document.querySelector("#product-table tbody");
 
     tableBody.innerHTML = "";
 
-    products.forEach(product => {
-        console.log(product);
+    productsToRender.forEach(product => {
         const row = document.createElement("tr");
         row.classList.add("even:bg-white", "odd:bg-[#DDDDEB]");
 
@@ -63,6 +68,7 @@ const getProducts = async () => {
 </button></td>
         `;
 
+        // DELETE product
         const deleteButton = row.querySelector(".delete-button");
 
         deleteButton.addEventListener("click", async () => {
@@ -74,7 +80,7 @@ const getProducts = async () => {
                 });
 
                 if (response.status !== 204) {
-                    throw new Error(result.error || "Produkten kunde inte raderas.");
+                    throw new Error("Produkten kunde inte raderas.");
                 }
 
                 row.remove();
@@ -88,5 +94,19 @@ const getProducts = async () => {
         tableBody.appendChild(row);
     });
 };
-
 getProducts();
+
+// SEARCH PRODUCTS
+const searchInput = document.getElementById("search");
+
+const filterProducts = () => {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    const filteredProducts = products.filter(product =>
+        product.product_name.toLowerCase().includes(searchTerm)
+    );
+
+    renderProducts(filteredProducts);
+};
+
+searchInput.addEventListener("input", filterProducts);
