@@ -54,6 +54,7 @@ const renderProducts = (productsToRender) => {
     productsToRender.forEach(product => {
         const row = document.createElement("tr");
         row.classList.add("even:bg-white", "odd:bg-[#DDDDEB]");
+        row.classList.add("cursor-pointer");
 
         row.innerHTML = `
         <td class="py-1 px-2 border border-[2px] border-[#A7A7B8]">${product.product_name}</td>
@@ -71,7 +72,8 @@ const renderProducts = (productsToRender) => {
         // DELETE product
         const deleteButton = row.querySelector(".delete-button");
 
-        deleteButton.addEventListener("click", async () => {
+        deleteButton.addEventListener("click", async (event) => {
+            event.stopPropagation();
             try {
                 const id = deleteButton.dataset.id;
 
@@ -91,9 +93,31 @@ const renderProducts = (productsToRender) => {
             }
         });
 
+        // Open dialog
+        row.addEventListener("click", () => {
+            const dialog = document.querySelector("#productDialog");
+
+            document.querySelector("#dialogTitle").textContent = product.product_name;
+            document.querySelector("#dialogPrice").textContent = product.price;
+            document.querySelector("#dialogSku").textContent = product.sku;
+            document.querySelector("#dialogCategory").textContent = product.category;
+            document.querySelector("#dialogDescription").textContent = product.description;
+
+            dialog.showModal();
+        });
+
         tableBody.appendChild(row);
     });
 };
+
+// Close dialog
+const productDialog = document.querySelector("#productDialog");
+const closeDialog = document.querySelector("#closeDialog");
+
+closeDialog.addEventListener("click", () => {
+    productDialog.close();
+});
+
 getProducts();
 
 // SEARCH PRODUCTS
