@@ -98,7 +98,7 @@ const renderProducts = (productsToRender) => {
             const dialog = document.querySelector("#productDialog");
 
             document.querySelector("#dialogTitle").textContent = product.product_name;
-            document.querySelector("#dialogPrice").textContent = product.price;
+            document.querySelector("#dialogPrice").textContent = `${product.price} kr`;
             document.querySelector("#dialogSku").textContent = product.sku;
             document.querySelector("#dialogCategory").textContent = product.category;
             document.querySelector("#dialogDescription").textContent = product.description;

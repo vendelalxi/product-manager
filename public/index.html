@@ -87,32 +87,33 @@
       </table>
 
       <!-- Dialog -->
-      <dialog id="productDialog">
-        <h2 id="dialogTitle">Produktnamn</h2>
+      <dialog id="productDialog" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 rounded-xl p-5 shadow-xl backdrop:bg-[#5D5D74]/40">
+        <h2 id="dialogTitle" class="text-2xl font-medium"></h2>
 
-        <div>
-          <div>
-            <p>Pris</p>
+        <div class="mt-5">
+          <div class="flex mb-1">
+            <p class="w-30 font-medium">Pris</p>
             <p id="dialogPrice"></p>
           </div>
 
-          <div>
-            <p>SKU</p>
+          <div class="flex mb-1">
+            <p class="w-30 font-medium">SKU</p>
             <p id="dialogSku"></p>
           </div>
 
-          <div>
-            <p>Kategori</p>
+          <div class="flex mb-1">
+            <p class="w-30 font-medium">Kategori</p>
             <p id="dialogCategory"></p>
-          </div>
-
-          <div>
-            <p>Beskrivning</p>
-            <p id="dialogDescription"></p>
           </div>
         </div>
 
-        <button type="button" id="closeDialog">
+        <div class="my-5">
+          <p class="mb-1 font-medium">Beskrivning</p>
+          <p id="dialogDescription"></p>
+        </div>
+
+        <button type="button" id="closeDialog" class="flex ml-auto py-3 px-6 mt-3
+        bg-[#5D5D74] rounded-xl font-medium text-white drop-shadow-lg cursor-pointer focus:outline-none">
           Stäng
         </button>
       </dialog>
