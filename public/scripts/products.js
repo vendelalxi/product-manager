@@ -26,7 +26,6 @@ productForm.addEventListener("submit", async (event) => {
 
         if (response.status !== 201) {
             const result = await response.json();
-            console.log("POST error:", result);
             throw new Error(result.error || "Produkten kunde inte läggas till.");
         }
 
