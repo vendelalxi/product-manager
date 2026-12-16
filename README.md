@@ -2,7 +2,7 @@
 Product Management
 
 ## Description
-A simple application for managing products. The backend is built with Express and SQLite. Styles are handled with Tailwind CSS.
+A web-based product management application built with JavaScript, Express.js, SQLite and Tailwind CSS. Features a RESTful API, dynamic product management, real-time search and an intuitive administrative interface.
 
 ## 1. Install dependencies
 
@@ -25,5 +25,3 @@ DevDependencies:
 npm run dev
 ```
 This runs both the server and Tailwind CSS.
-
-
